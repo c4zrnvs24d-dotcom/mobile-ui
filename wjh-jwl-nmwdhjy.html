@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>واجهة جوال نموذجية</title>
+<link href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/index.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0f1e;--bg2:#101a33;--ink:#f2f5ff;--mut:#9fb0d0;--line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--acc:#34d399;--acc2:#38bdf8;--gold:#fbbf24;--red:#fb7185;
+  --screen:#0b1226;--card:rgba(255,255,255,.06);--cardline:rgba(255,255,255,.1);--tabbg:rgba(16,24,48,.72);
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+}
+html[data-theme="light"]{
+  --bg:#eef2fb;--bg2:#dfe9fb;--ink:#101a33;--mut:#52658c;--line:rgba(16,26,51,.13);
+  --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.8);--acc:#059669;--acc2:#0284c7;--gold:#d97706;--red:#e11d48;
+  --screen:#f4f7ff;--card:rgba(255,255,255,.75);--cardline:rgba(16,26,51,.09);--tabbg:rgba(255,255,255,.75);
+  --shadow:0 30px 70px rgba(30,50,110,.25);
+}
+body{font-family:"Thmanyah Sans","Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 600px at 85% -10%,var(--bg2),transparent),radial-gradient(700px 500px at 0% 110%,var(--bg2),transparent),var(--bg);color:var(--ink);min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));transition:background .4s,color .4s}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none;min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}}
+h1{font-family:"Thmanyah Serif Display","Thmanyah Sans",serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;font-weight:700}
+h1 .hl{color:var(--acc)}
+.lead{color:var(--mut);font-size:1.08rem;line-height:1.9;margin-top:14px;max-width:34rem}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);font-size:.85rem;color:var(--mut);margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+.try{margin-top:26px;display:grid;gap:10px}
+.try div{display:flex;gap:12px;align-items:flex-start;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:13px 16px;backdrop-filter:blur(16px);line-height:1.7}
+.try b{color:var(--acc2);white-space:nowrap}
+.try span{color:var(--mut)}
+.controls{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid var(--line);background:var(--glass2);backdrop-filter:blur(16px);transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121f;border:none}
+html[data-theme="light"] .btn.primary{color:#fff}
+.btn svg{width:19px;height:19px}
+
+/* ===== Phone ===== */
+.phone-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;width:min(392px,94vw);height:min(800px,86vh);min-height:620px;border-radius:56px;padding:11px;background:linear-gradient(160deg,#3a4358,#12172a 40%,#2a324a);box-shadow:var(--shadow),inset 0 0 0 2px rgba(255,255,255,.14)}
+.phone::before,.phone::after{content:"";position:absolute;left:-3px;width:3px;border-radius:3px;background:#39435e}
+.phone::before{top:170px;height:64px}.phone::after{top:250px;height:104px}
+.screen{position:relative;height:100%;border-radius:46px;overflow:hidden;background:radial-gradient(420px 320px at 90% -5%,rgba(56,189,248,.22),transparent),radial-gradient(380px 300px at 0% 105%,rgba(52,211,153,.18),transparent),var(--screen);display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:30px;border-radius:999px;background:#05070f;z-index:40;display:flex;align-items:center;justify-content:flex-end;padding-inline-end:12px}
+.island i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b5bdb,#0a1030)}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font-weight:700;font-size:.9rem;z-index:5}
+.status .sic{display:flex;gap:6px;align-items:center}
+.status svg{width:17px;height:17px}
+.pages{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;overflow-y:auto;padding:14px 18px 108px;display:none;scrollbar-width:none}
+.page::-webkit-scrollbar{display:none}
+.page.on{display:block;animation:pageIn .45s cubic-bezier(.22,1.2,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateX(-26px) scale(.985)}to{opacity:1;transform:none}}
+.page .rise{animation:rise .55s cubic-bezier(.22,1.2,.36,1) both}
+.page .rise:nth-child(2){animation-delay:.05s}.page .rise:nth-child(3){animation-delay:.1s}.page .rise:nth-child(4){animation-delay:.15s}.page .rise:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.greet{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 16px}
+.greet small{color:var(--mut);display:block;font-size:.85rem}
+.greet b{font-size:1.25rem}
+.avatar{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#04121f;font-weight:800;font-size:1.1rem;box-shadow:0 10px 24px rgba(52,211,153,.35)}
+html[data-theme="light"] .avatar{color:#fff}
+.iconbtn{width:44px;height:44px;border-radius:15px;background:var(--card);border:1px solid var(--cardline);backdrop-filter:blur(14px);display:grid;place-items:center;position:relative;transition:transform .15s}
+.iconbtn:active{transform:scale(.9)}
+.iconbtn svg{width:21px;height:21px}
+.iconbtn .dot{position:absolute;top:10px;inset-inline-start:11px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.card{background:var(--card);border:1px solid var(--cardline);border-radius:24px;padding:18px;backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.balance{background:linear-gradient(140deg,rgba(52,211,153,.28),rgba(56,189,248,.2)),var(--card)}
+.balance small{color:var(--mut)}
+.balance .amt{font-size:2.1rem;font-weight:800;margin:4px 0}
+.pill{display:inline-flex;gap:5px;align-items:center;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:700}
+.up{background:rgba(52,211,153,.18);color:var(--acc)}.down{background:rgba(251,113,133,.16);color:var(--red)}
+.demo-tag{font-size:.72rem;color:var(--gold);border:1px dashed var(--gold);border-radius:999px;padding:2px 9px;font-weight:700}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+.sec h3{font-size:1.05rem}.sec button{color:var(--acc2);font-size:.88rem;font-weight:700;padding:6px 4px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.quick button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:.8rem;color:var(--mut);padding:6px 0}
+.quick .qic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--card);border:1px solid var(--cardline);backdrop-filter:blur(14px);transition:transform .18s cubic-bezier(.34,1.8,.64,1)}
+.quick button:active .qic{transform:scale(.86)}
+.quick svg{width:23px;height:23px}
+.row{display:flex;align-items:center;gap:13px;width:100%;text-align:right;padding:14px 6px;border-bottom:1px solid var(--cardline);transition:background .2s,transform .15s;border-radius:14px}
+.row:last-child{border-bottom:none}
+.row:active{transform:scale(.98);background:var(--glass)}
+.sym{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:.82rem;color:#fff;flex-shrink:0}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:.98rem}.row .nm small{color:var(--mut)}
+.row .pr{text-align:left}.row .pr b{display:block}.row .pr small{font-weight:700}
+.spark{width:56px;height:26px;flex-shrink:0}
+.signal{display:flex;gap:14px;align-items:center}
+.radar{width:74px;height:74px;flex-shrink:0;position:relative}
+.radar .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(52,211,153,.4)}
+.radar .ring:nth-child(2){inset:13px}.radar .ring:nth-child(3){inset:26px}
+.radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(52,211,153,.55),transparent 70deg);animation:spin 3.2s linear infinite}
+.radar .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);top:16px;inset-inline-start:46px;animation:pulse 1.6s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meter{height:8px;border-radius:99px;background:var(--glass2);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .8s cubic-bezier(.22,1,.36,1)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--cardline);border-radius:17px;padding:4px 16px;backdrop-filter:blur(14px)}
+.search svg{width:19px;height:19px;color:var(--mut);flex-shrink:0}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:1rem;min-height:44px;min-width:0}
+.search input::placeholder{color:var(--mut)}
+.chips{display:flex;gap:9px;margin:16px 0 6px;flex-wrap:wrap;padding-bottom:2px}
+.chip{padding:9px 18px;border-radius:999px;background:var(--card);border:1px solid var(--cardline);font-weight:700;font-size:.9rem;white-space:nowrap;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121f;border-color:transparent;transform:scale(1.04)}
+html[data-theme="light"] .chip.on{color:#fff}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;line-height:1.8}
+.donut-wrap{display:flex;align-items:center;gap:18px}
+.legend{display:grid;gap:9px;font-size:.9rem}
+.legend span{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.legend i{width:11px;height:11px;border-radius:4px}
+.legend b{color:var(--ink);margin-inline-start:auto}
+.setrow{display:flex;align-items:center;gap:13px;width:100%;text-align:right;padding:15px 6px;border-bottom:1px solid var(--cardline);font-size:.98rem}
+.setrow:last-child{border-bottom:none}
+.setrow .sic2{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--glass2);flex-shrink:0}
+.setrow svg{width:20px;height:20px}
+.setrow .grow{flex:1}.setrow small{color:var(--mut);display:block;font-size:.82rem}
+.chev{color:var(--mut);width:18px;height:18px;transform:scaleX(-1)}
+.switch{width:52px;height:31px;border-radius:99px;background:var(--glass2);border:1px solid var(--cardline);position:relative;transition:background .3s;flex-shrink:0;min-height:31px}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.34,1.8,.64,1)}
+.switch.on{background:var(--acc)}
+.switch.on::after{transform:translateX(-21px)}
+
+/* Tab bar */
+.tabbar{position:absolute;bottom:16px;inset-inline:16px;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tabbg);border:1px solid var(--cardline);border-radius:28px;padding:8px;backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.tabbar .thumb{position:absolute;top:8px;bottom:8px;right:8px;width:calc((100% - 16px)/4);border-radius:21px;background:linear-gradient(135deg,rgba(52,211,153,.3),rgba(56,189,248,.3));border:1px solid rgba(255,255,255,.18);transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
+.tab{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;font-size:.78rem;font-weight:700;color:var(--mut);transition:color .25s;min-height:52px}
+.tab svg{width:23px;height:23px;transition:transform .35s cubic-bezier(.34,1.9,.64,1)}
+.tab.on{color:var(--ink)}
+.tab.on svg{transform:translateY(-2px) scale(1.12);color:var(--acc)}
+.tab .bdg{position:absolute;top:4px;inset-inline-start:calc(50% - 22px);background:var(--red);color:#fff;font-size:.65rem;font-weight:800;border-radius:99px;padding:1px 6px}
+
+/* Bottom sheet */
+.scrim{position:absolute;inset:0;background:rgba(4,8,20,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;inset-inline:0;bottom:0;z-index:51;background:var(--tabbg);backdrop-filter:blur(30px) saturate(1.7);border-top:1px solid var(--cardline);border-radius:32px 32px 0 0;padding:10px 22px 30px;transform:translateY(105%);transition:transform .55s cubic-bezier(.32,1.25,.4,1);touch-action:none;max-height:82%;overflow-y:auto;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.on{transform:none}
+.sheet.drag{transition:none}
+.handle{width:46px;height:5px;border-radius:99px;background:var(--mut);opacity:.55;margin:4px auto 16px;cursor:grab}
+.sheet .head{display:flex;align-items:center;gap:13px}
+.sheet h3{font-size:1.2rem}.sheet .sub{color:var(--mut);font-size:.88rem}
+.sheet .big{font-size:2rem;font-weight:800;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:12px;text-align:center}
+.stats small{color:var(--mut);display:block;font-size:.78rem}.stats b{font-size:.98rem}
+.sheet .acts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
+.sheet .acts button{padding:15px;border-radius:18px;font-weight:800;font-size:.98rem;border:1px solid var(--cardline);background:var(--card);transition:transform .15s}
+.sheet .acts button:active{transform:scale(.95)}
+.sheet .acts .main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121f;border:none}
+html[data-theme="light"] .sheet .acts .main{color:#fff}
+.toast{position:absolute;top:58px;inset-inline:26px;z-index:60;background:var(--tabbg);backdrop-filter:blur(24px);border:1px solid var(--cardline);border-radius:20px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-weight:700;transform:translateY(-140%);opacity:0;transition:all .5s cubic-bezier(.34,1.4,.64,1);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.toast.on{transform:none;opacity:1}
+.toast .ck{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#04121f;flex-shrink:0}
+.toast .ck svg{width:18px;height:18px}
+.phone-note{color:var(--mut);font-size:.9rem;text-align:center}
+
+/* Libraries */
+.libs{margin-top:70px}
+.libs h2{font-family:"Thmanyah Serif Display","Thmanyah Sans",serif;font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.libs .sub2{color:var(--mut);line-height:1.9;margin:10px 0 26px;max-width:44rem}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lib{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:17px;backdrop-filter:blur(16px);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.lib:hover{transform:translateY(-4px)}
+.lib .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lib .rank{width:30px;height:30px;border-radius:10px;background:var(--glass2);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--acc2)}
+.lib .stars{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:var(--gold);direction:ltr}
+.lib .stars svg{width:16px;height:16px}
+.lib h4{direction:ltr;text-align:right;font-size:1.02rem;margin:11px 0 5px}
+.lib p{color:var(--mut);font-size:.9rem;line-height:1.75}
+.lib .bar{height:6px;border-radius:99px;background:var(--glass2);margin-top:13px;overflow:hidden}
+.lib .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--acc))}
+footer{margin-top:56px;color:var(--mut);text-align:center;line-height:1.9;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="badge"><i></i> نموذج حيّ — جرّبه بنفسك</span>
+      <h1>واجهة جوال عربية<br>بروح <span class="hl">React Native</span></h1>
+      <p class="lead">ثبّتنا مكتبات واجهات الجوال العشرين كمرجع أنماط، وبنينا هذه المساحة لتطبيق روحها على الويب: تنقّل سفلي، بطاقات وقوائم، ورقة سفلية تُسحب بالإصبع، وحركات نابضة — كلها عربي RTL بخط ثمانية وLiquid Glass.</p>
+      <div class="try">
+        <div><b>جرّب ١</b><span>بدّل بين التبويبات الأربعة أسفل الهاتف: الرئيسية، السوق، المحفظة، المزيد.</span></div>
+        <div><b>جرّب ٢</b><span>اضغط أي سهم في السوق لتفتح الورقة السفلية، ثم اسحبها للأسفل لإغلاقها.</span></div>
+        <div><b>جرّب ٣</b><span>ابحث وصفِّ الأسهم، وبدّل الوضع الليلي والنهاري من تبويب «المزيد».</span></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري"></button>
+        <button class="btn" id="sheetBtn">افتح الورقة السفلية</button>
+      </div>
+    </div>
+
+    <div class="phone-zone">
+      <div class="phone" aria-label="نموذج تطبيق جوال تفاعلي">
+        <div class="screen">
+          <div class="island"><i></i></div>
+          <div class="status"><span id="clock">٩:٤١</span>
+            <span class="sic">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="11" width="3" height="9" rx="1"/><rect x="12" y="8" width="3" height="12" rx="1"/><rect x="17" y="5" width="3" height="15" rx="1" opacity=".35"/></svg>
+              <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="3.5"/><rect x="4.5" y="9.5" width="13" height="6" rx="2" fill="currentColor" stroke="none"/><path d="M25 10.5v4" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+
+          <div class="pages">
+            <!-- الرئيسية -->
+            <section class="page on" id="page-home" aria-label="الرئيسية">
+              <div class="greet rise">
+                <div><small>مساء الخير</small><b>سليمان</b></div>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <button class="iconbtn" data-toast="عندك تنبيهان جديدان على أسهم المراقبة" aria-label="التنبيهات"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></button>
+                  <div class="avatar">س</div>
+                </div>
+              </div>
+              <div class="card balance rise">
+                <div style="display:flex;justify-content:space-between;align-items:center"><small>قيمة المحفظة</small><span class="demo-tag">بيانات توضيحية</span></div>
+                <div class="amt"><span data-count="184250">٠</span> ر.س</div>
+                <span class="pill up">▲ ٢٫٤٪ اليوم</span> <span class="pill" style="background:var(--glass2)">+٤٬٣١٠ ر.س</span>
+                <svg viewBox="0 0 320 64" style="width:100%;margin-top:14px" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><path d="M0 52 L40 46 L80 50 L120 36 L160 40 L200 26 L240 30 L280 16 L320 10 L320 64 L0 64 Z" fill="url(#ag)"/><path d="M0 52 L40 46 L80 50 L120 36 L160 40 L200 26 L240 30 L280 16 L320 10" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/></svg>
+              </div>
+              <div class="quick rise">
+                <button data-goto="market"><span class="qic" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15l5-5 4 3 6-7"/></svg></span>السوق</button>
+                <button data-goto="wallet"><span class="qic" style="color:var(--acc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>المحفظة</button>
+                <button data-toast="أُضيف تنبيه سعر جديد إلى قائمتك"><span class="qic" style="color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>تنبيه</button>
+                <button data-toast="تمت مشاركة ملخص المحفظة (نموذج)"><span class="qic" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="5.5" r="2.6"/><circle cx="17" cy="18.5" r="2.6"/><path d="M8.4 10.8 14.6 6.8M8.4 13.2l6.2 4"/></svg></span>مشاركة</button>
+              </div>
+              <div class="sec rise"><h3>إشارة الرادار</h3><button data-goto="market">كل الإشارات</button></div>
+              <div class="card signal rise">
+                <div class="radar"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="sweep"></span><span class="blip"></span></div>
+                <div style="flex:1">
+                  <b>زخم صاعد — أكوا باور</b>
+                  <p style="color:var(--mut);font-size:.88rem;line-height:1.7;margin-top:3px">اختراق مقاومة مع حجم أعلى من المتوسط. <span class="demo-tag">توضيحي</span></p>
+                  <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut);margin-top:9px"><span>مقياس الثقة</span><b style="color:var(--acc)">٨٢٪</b></div>
+                  <div class="meter"><i style="width:82%"></i></div>
+                </div>
+              </div>
+              <div class="sec rise"><h3>قائمة المراقبة</h3><button data-goto="market">عرض الكل</button></div>
+              <div class="card rise" style="padding:6px 14px" id="watchList"></div>
+            </section>
+
+            <!-- السوق -->
+            <section class="page" id="page-market" aria-label="السوق">
+              <div class="greet rise"><div><small>رادار الزخم</small><b>السوق</b></div><span class="demo-tag">أسعار توضيحية</span></div>
+              <label class="search rise">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+                <input id="search" type="search" placeholder="ابحث عن سهم أو رمز…" aria-label="بحث الأسهم">
+              </label>
+              <div class="chips rise" role="tablist" aria-label="تصفية السوق">
+                <button class="chip on" data-filter="all">الكل</button>
+                <button class="chip" data-filter="sa">السعودي</button>
+                <button class="chip" data-filter="us">الأمريكي</button>
+                <button class="chip" data-filter="up">الصاعدة</button>
+              </div>
+              <div class="card rise" style="padding:6px 14px" id="stockList"></div>
+              <p class="empty" id="noResult" hidden>لا نتائج مطابقة لبحثك.<br>جرّب اسماً أو رمزاً آخر.</p>
+            </section>
+
+            <!-- المحفظة -->
+            <section class="page" id="page-wallet" aria-label="المحفظة">
+              <div class="greet rise"><div><small>توزيع الأصول</small><b>المحفظة</b></div><span class="demo-tag">بيانات توضيحية</span></div>
+              <div class="card rise">
+                <div class="donut-wrap">
+                  <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+                    <circle cx="64" cy="64" r="50" fill="none" stroke="var(--glass2)" stroke-width="17"/>
+                    <circle cx="64" cy="64" r="50" fill="none" stroke="#34d399" stroke-width="17" stroke-dasharray="157 314" transform="rotate(-90 64 64)" stroke-linecap="round"/>
+                    <circle cx="64" cy="64" r="50" fill="none" stroke="#38bdf8" stroke-width="17" stroke-dasharray="94 314" stroke-dashoffset="-165" transform="rotate(-90 64 64)" stroke-linecap="round"/>
+                    <circle cx="64" cy="64" r="50" fill="none" stroke="#fbbf24" stroke-width="17" stroke-dasharray="47 314" stroke-dashoffset="-267" transform="rotate(-90 64 64)" stroke-linecap="round"/>
+                    <text x="64" y="60" text-anchor="middle" fill="var(--mut)" font-size="11">الإجمالي</text>
+                    <text x="64" y="80" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800">١٨٤ ألف</text>
+                  </svg>
+                  <div class="legend" style="flex:1">
+                    <span><i style="background:#34d399"></i>أسهم سعودية<b>٥٠٪</b></span>
+                    <span><i style="background:#38bdf8"></i>أسهم أمريكية<b>٣٠٪</b></span>
+                    <span><i style="background:#fbbf24"></i>صناديق<b>١٥٪</b></span>
+                    <span><i style="background:var(--mut)"></i>نقد<b>٥٪</b></span>
+                  </div>
+                </div>
+              </div>
+              <div class="sec rise"><h3>هدف الادخار</h3><span class="pill up">على المسار</span></div>
+              <div class="card rise">
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--mut)">ادّخرت حتى الآن</span><b>١٢٬٠٠٠ من ٣٠٬٠٠٠ ر.س</b></div>
+                <div class="meter" style="height:11px;margin-top:13px"><i id="goalBar" style="width:0%"></i></div>
+                <p style="color:var(--mut);font-size:.88rem;margin-top:11px;line-height:1.8">٤٠٪ من الهدف — بوتيرة ٢٬٠٠٠ ر.س شهرياً تصل في الموعد. <span class="demo-tag">توضيحي</span></p>
+              </div>
+              <div class="sec rise"><h3>أكبر الحيازات</h3></div>
+              <div class="card rise" style="padding:6px 14px" id="holdList"></div>
+            </section>
+
+            <!-- المزيد -->
+            <section class="page" id="page-more" aria-label="المزيد">
+              <div class="greet rise"><div><small>الإعدادات والأدوات</small><b>المزيد</b></div><div class="avatar">س</div></div>
+              <div class="card rise" style="padding:8px 16px">
+                <div class="setrow">
+                  <span class="sic2" style="color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></span>
+                  <span class="grow">الوضع الليلي<small>يُبدّل مظهر الهاتف والصفحة معاً</small></span>
+                  <button class="switch on" id="themeSwitch" role="switch" aria-checked="true" aria-label="الوضع الليلي"></button>
+                </div>
+                <div class="setrow">
+                  <span class="sic2" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>
+                  <span class="grow">تنبيهات الزخم<small>عند اختراق دعم أو مقاومة</small></span>
+                  <button class="switch on" data-switch role="switch" aria-checked="true" aria-label="تنبيهات الزخم"></button>
+                </div>
+                <div class="setrow">
+                  <span class="sic2" style="color:var(--acc2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                  <span class="grow">تحديث تلقائي<small>مسح الرادار كل ٣ ساعات</small></span>
+                  <button class="switch" data-switch role="switch" aria-checked="false" aria-label="التحديث التلقائي"></button>
+                </div>
+              </div>
+              <div class="sec rise"><h3>أدوات</h3></div>
+              <div class="card rise" style="padding:8px 16px">
+                <button class="setrow" data-toast="أجندة السوق: نتائج ربع سنوية هذا الأسبوع (توضيحي)"><span class="sic2" style="color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="grow">أجندة السوق<small>نتائج وتوزيعات قادمة</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="setrow" data-toast="أرشيف التنبيهات فارغ في هذا النموذج"><span class="sic2" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="grow">أرشيف التنبيهات<small>إشارات سابقة ونتائجها</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+                <button class="setrow" id="libsJump"><span class="sic2" style="color:var(--acc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="grow">المكتبات العشرون<small>الأنماط المطبقة في هذا النموذج</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <p style="color:var(--mut);text-align:center;font-size:.85rem;margin-top:20px;line-height:1.9">نموذج واجهة — كل الأرقام داخل الهاتف توضيحية<br>وليست أسعاراً أو توصيات حقيقية.</p>
+            </section>
+          </div>
+
+          <nav class="tabbar" aria-label="التنقل الرئيسي">
+            <span class="thumb" id="thumb"></span>
+            <button class="tab on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</button>
+            <button class="tab" data-tab="market"><span class="bdg">٣</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V6M4 16l5-5 4 3 6-8"/></svg>السوق</button>
+            <button class="tab" data-tab="wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 15h.01" stroke-linecap="round"/></svg>المحفظة</button>
+            <button class="tab" data-tab="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>المزيد</button>
+          </nav>
+
+          <div class="toast" id="toast" role="status"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span id="toastTxt"></span></div>
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+            <div class="handle" id="handle"></div>
+            <div class="head">
+              <span class="sym" id="sheetSym"></span>
+              <div style="flex:1"><h3 id="sheetName"></h3><span class="sub" id="sheetSub"></span></div>
+              <span class="demo-tag">توضيحي</span>
+            </div>
+            <div class="big"><span id="sheetPrice"></span> <span class="pill" id="sheetChg"></span></div>
+            <svg id="sheetChart" viewBox="0 0 320 90" style="width:100%;margin-top:10px" aria-hidden="true"></svg>
+            <div class="stats">
+              <div><small>الدعم</small><b id="sheetSup"></b></div>
+              <div><small>المقاومة</small><b id="sheetRes"></b></div>
+              <div><small>ثقة الإشارة</small><b id="sheetConf"></b></div>
+            </div>
+            <p id="sheetWhy" style="color:var(--mut);line-height:1.85;font-size:.94rem"></p>
+            <div class="acts">
+              <button id="watchBtn">إضافة للمراقبة</button>
+              <button class="main" id="alertBtn">فعّل تنبيه السعر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-note">هاتف تفاعلي بالكامل — اضغط، ابحث، واسحب الورقة السفلية.</p>
+    </div>
+  </section>
+
+  <section class="libs" id="libs">
+    <h2>المكتبات العشرون — وأين تراها في النموذج</h2>
+    <p class="sub2">هذه مكتبات React Native الحقيقية التي ثبّتناها كمرجع أنماط، مرتبة بنجوم GitHub كما وردت في القائمة المتداولة. مساحاتنا ويب، فطبّقنا روح كل مكتبة بـCSS وJavaScript بدل تشغيلها نفسها.</p>
+    <div class="libgrid" id="libGrid"></div>
+  </section>
+
+  <footer>بُني كنموذج عرض: الأرقام داخل الهاتف توضيحية، ونجوم المكتبات كما وردت في القائمة الأصلية.</footer>
+</div>
+
+<script>
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var ar=function(n){return Number(n).toLocaleString('ar-SA')};
+
+/* ساعة شريط الحالة */
+function tick(){var d=new Date();$('#clock').textContent=d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit',hour12:false}).replace(/\s.*$/,'')}
+tick();setInterval(tick,30000);
+
+/* بيانات توضيحية */
+var STOCKS=[
+ {name:'أرامكو السعودية',code:'2222',mkt:'sa',price:27.85,chg:1.4,color:'#0ea472',conf:76,why:'ثبات فوق الدعم مع تجميع تدريجي في الحجم قبل إعلان النتائج.'},
+ {name:'مصرف الراجحي',code:'1120',mkt:'sa',price:104.2,chg:2.1,color:'#2563eb',conf:83,why:'زخم صاعد واختراق قمة قصيرة الأجل بحجم أعلى من المتوسط.'},
+ {name:'أكوا باور',code:'2082',mkt:'sa',price:412.6,chg:3.8,color:'#7c3aed',conf:82,why:'اختراق مقاومة رئيسية مع اتساع نطاق الحركة اليومية.'},
+ {name:'سابك',code:'2010',mkt:'sa',price:71.4,chg:-0.9,color:'#0891b2',conf:58,why:'ضغط بيعي قرب المقاومة، والإشارة محايدة حتى تأكيد الاختراق.'},
+ {name:'إس تي سي',code:'7010',mkt:'sa',price:43.15,chg:0.6,color:'#db2777',conf:64,why:'حركة عرضية ضيقة تسبق عادةً انطلاقة في أحد الاتجاهين.'},
+ {name:'NVIDIA',code:'NVDA',mkt:'us',price:187.4,chg:4.2,color:'#65a30d',conf:88,why:'قيادة قطاعية واضحة وزخم متسارع مع كل تراجع بسيط.'},
+ {name:'Apple',code:'AAPL',mkt:'us',price:262.1,chg:-1.2,color:'#475569',conf:61,why:'جني أرباح بعد موجة صعود، والدعم القريب ما زال صامداً.'},
+ {name:'Microsoft',code:'MSFT',mkt:'us',price:512.8,chg:1.1,color:'#0284c7',conf:79,why:'اتجاه صاعد منتظم بقيعان متصاعدة وحجم مستقر.'}
+];
+var watched={};
+function spark(chg,color){
+  var pts=chg>=0?'0,20 12,17 24,19 36,12 48,9 60,4':'0,5 12,8 24,6 36,13 48,16 60,21';
+  return '<svg class="spark" viewBox="0 0 60 26" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function rowHTML(s,i){
+  var up=s.chg>=0;
+  return '<button class="row" data-stock="'+i+'" aria-label="تفاصيل '+s.name+'">'
+   +'<span class="sym" style="background:'+s.color+'">'+s.code.slice(0,4)+'</span>'
+   +'<span class="nm"><b>'+s.name+'</b><small>'+s.code+' · '+(s.mkt==='sa'?'تداول':'ناسداك')+'</small></span>'
+   +spark(s.chg,up?'#34d399':'#fb7185')
+   +'<span class="pr"><b>'+ar(s.price)+'</b><small style="color:'+(up?'var(--acc)':'var(--red)')+'">'+(up?'▲ ':'▼ ')+ar(Math.abs(s.chg))+'٪</small></span></button>';
+}
+function renderStocks(){
+  var q=$('#search').value.trim(), f=$('.chip.on').dataset.filter, html='', shown=0;
+  STOCKS.forEach(function(s,i){
+    var okF=f==='all'||(f==='up'?s.chg>0:s.mkt===f);
+    var okQ=!q||s.name.indexOf(q)>-1||s.code.toLowerCase().indexOf(q.toLowerCase())>-1;
+    if(okF&&okQ){html+=rowHTML(s,i);shown++}
+  });
+  $('#stockList').innerHTML=html;
+  $('#stockList').hidden=!shown; $('#noResult').hidden=!!shown;
+  bindRows($('#stockList'));
+}
+function bindRows(scope){$$('[data-stock]',scope).forEach(function(b){b.addEventListener('click',function(){openSheet(+b.dataset.stock)})})}
+$('#watchList').innerHTML=[2,1,5].map(function(i){return rowHTML(STOCKS[i],i)}).join('');
+bindRows($('#watchList'));
+$('#holdList').innerHTML=[0,1,6].map(function(i){return rowHTML(STOCKS[i],i)}).join('');
+bindRows($('#holdList'));
+renderStocks();
+$('#search').addEventListener('input',renderStocks);
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){$$('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');renderStocks()})});
+
+/* التبويبات */
+var tabs=$$('.tab'), order=['home','market','wallet','more'];
+function go(name){
+  tabs.forEach(function(t){t.classList.toggle('on',t.dataset.tab===name)});
+  order.forEach(function(n){$('#page-'+n).classList.toggle('on',n===name)});
+  /* في RTL أول تبويب على اليمين: الإزاحة سالبة */
+  $('#thumb').style.transform='translateX('+(-order.indexOf(name)*100)+'%)';
+  if(name==='wallet'){setTimeout(function(){$('#goalBar').style.width='40%'},120)}
+  closeSheet();
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab)})});
+$$('[data-goto]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.goto)})});
+
+/* عدّاد الرصيد */
+(function(){var el=$('[data-count]'),end=+el.dataset.count,t0=null;
+ function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1300,1);el.textContent=ar(Math.round(end*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)}
+ requestAnimationFrame(step)})();
+
+/* Toast */
+var toastTimer;
+function toast(msg){$('#toastTxt').textContent=msg;$('#toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('#toast').classList.remove('on')},2600)}
+$$('[data-toast]').forEach(function(b){b.addEventListener('click',function(){toast(b.dataset.toast)})});
+
+/* الورقة السفلية */
+var sheet=$('#sheet'),scrim=$('#scrim'),cur=2;
+function openSheet(i){
+  cur=i;var s=STOCKS[i],up=s.chg>=0;
+  $('#sheetSym').textContent=s.code.slice(0,4);$('#sheetSym').style.background=s.color;
+  $('#sheetName').textContent=s.name;
+  $('#sheetSub').textContent=s.code+' · '+(s.mkt==='sa'?'السوق السعودي':'السوق الأمريكي');
+  $('#sheetPrice').textContent=ar(s.price)+(s.mkt==='sa'?' ر.س':' $');
+  var ch=$('#sheetChg');ch.textContent=(up?'▲ ':'▼ ')+ar(Math.abs(s.chg))+'٪';ch.className='pill '+(up?'up':'down');
+  $('#sheetSup').textContent=ar(+(s.price*0.96).toFixed(2));
+  $('#sheetRes').textContent=ar(+(s.price*1.05).toFixed(2));
+  $('#sheetConf').textContent=ar(s.conf)+'٪';
+  $('#sheetWhy').textContent='سبب الإشارة: '+s.why;
+  var pts=up?'0,72 45,64 90,68 135,50 180,54 225,36 270,30 320,14':'0,18 45,26 90,22 135,40 180,36 225,54 270,60 320,74';
+  $('#sheetChart').innerHTML='<polyline points="'+pts+'" fill="none" stroke="'+(up?'#34d399':'#fb7185')+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="'+(up?14:74)+'" r="5" fill="'+(up?'#34d399':'#fb7185')+'"/>';
+  $('#watchBtn').textContent=watched[s.code]?'في قائمة المراقبة ✓':'إضافة للمراقبة';
+  sheet.classList.add('on');scrim.classList.add('on');
+}
+function closeSheet(){sheet.classList.remove('on');scrim.classList.remove('on');sheet.style.transform=''}
+scrim.addEventListener('click',closeSheet);
+$('#sheetBtn').addEventListener('click',function(){openSheet(2);document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#watchBtn').addEventListener('click',function(){
+  var s=STOCKS[cur];watched[s.code]=!watched[s.code];
+  this.textContent=watched[s.code]?'في قائمة المراقبة ✓':'إضافة للمراقبة';
+  toast(watched[s.code]?'أُضيف '+s.name+' إلى المراقبة':'أُزيل '+s.name+' من المراقبة');
+});
+$('#alertBtn').addEventListener('click',function(){toast('فُعّل تنبيه سعر '+STOCKS[cur].name);closeSheet()});
+/* سحب الورقة للأسفل (Gesture Handler) */
+var dragY=null;
+sheet.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;dragY=e.clientY;sheet.classList.add('drag')});
+window.addEventListener('pointermove',function(e){
+  if(dragY===null)return;var dy=Math.max(0,e.clientY-dragY);
+  sheet.style.transform='translateY('+dy+'px)';
+});
+window.addEventListener('pointerup',function(e){
+  if(dragY===null)return;var dy=e.clientY-dragY;dragY=null;sheet.classList.remove('drag');
+  if(dy>90)closeSheet();else sheet.style.transform='';
+});
+
+/* الوضع الليلي/النهاري */
+var moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>';
+var sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>';
+function setTheme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#themeBtn').innerHTML=(dark?sun:moon)+(dark?'الوضع النهاري':'الوضع الليلي');
+  var sw=$('#themeSwitch');sw.classList.toggle('on',dark);sw.setAttribute('aria-checked',dark);
+}
+setTheme(true);
+$('#themeBtn').addEventListener('click',function(){setTheme(document.documentElement.dataset.theme!=='dark')});
+$('#themeSwitch').addEventListener('click',function(){setTheme(document.documentElement.dataset.theme!=='dark')});
+$$('[data-switch]').forEach(function(sw){sw.addEventListener('click',function(){
+  var on=!sw.classList.contains('on');sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on);
+  toast(sw.getAttribute('aria-label')+(on?' مفعّلة':' متوقفة'));
+})});
+$('#libsJump').addEventListener('click',function(){$('#libs').scrollIntoView({behavior:'smooth'})});
+
+/* المكتبات العشرون */
+var LIBS=[
+ ['Expo',54281,'هيكل التطبيق وأدواته — هنا إطار الهاتف وشريط الحالة.'],
+ ['React Native Elements',25876,'بطاقات وقوائم وأزرار جاهزة — بطاقات الأسهم والقوائم.'],
+ ['React Navigation',24546,'تنقّل التبويبات والشاشات — الشريط السفلي بأربع شاشات.'],
+ ['Vector Icons',17928,'أيقونات متجهة — كل أيقوناتنا SVG مرسومة.'],
+ ['Lottie',17229,'حركات خفيفة — نبض الرادار وعدّاد الرصيد وعلامة النجاح.'],
+ ['React Native Paper',14512,'مكونات Material 3 — المفاتيح والأزرار والحقول.'],
+ ['Tamagui',14346,'نظام تصميم سريع — توكنز الألوان والمسافات الموحدة.'],
+ ['Reanimated',11166,'حركات نابضة على خيط الواجهة — انزلاق التبويبات والورقة.'],
+ ['UI Kitten',10669,'مكونات Eva — البطاقات والصفوف بنمط موحد.'],
+ ['Bottom Sheet',9112,'ورقة سفلية قابلة للسحب — تفاصيل السهم عند الضغط.'],
+ ['React Native Reusables',8770,'مكونات بروح shadcn — عناصر نظيفة قابلة لإعادة الاستخدام.'],
+ ['Fast Image',8417,'صور سريعة بالتخزين المؤقت — الأفاتار والرموز الملونة.'],
+ ['NativeWind',8142,'كلاسات أدوات بأسلوب Tailwind — تنظيم الأنماط هنا.'],
+ ['React Native SVG',8019,'رسوم متجهة — الشرارات والرسم البياني والدونات.'],
+ ['Kitten Tricks',7260,'قوالب شاشات جاهزة — ترتيب شاشاتنا الأربع.'],
+ ['React Native UI Lib',7147,'مكونات Wix — الشرائح والتبديلات والتنبيهات.'],
+ ['Gesture Handler',6817,'إيماءات لمس دقيقة — سحب الورقة السفلية لإغلاقها.'],
+ ['gluestack-ui',5394,'مكونات قابلة للوصول — أدوار ARIA وحالات المفاتيح.'],
+ ['Restyle',3425,'ثيمات Shopify — الوضعان الليلي والنهاري بتوكنز واحدة.'],
+ ['Skia',null,'رسم ثنائي الأبعاد متقدم — روحه في رادار الزخم المتحرك.']
+];
+var max=54281, star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6Z"/></svg>';
+$('#libGrid').innerHTML=LIBS.map(function(l,i){
+  return '<article class="lib"><div class="top"><span class="rank">'+ar(i+1)+'</span>'
+   +'<span class="stars">'+star+(l[1]?l[1].toLocaleString('en-US'):'—')+'</span></div>'
+   +'<h4>'+l[0]+'</h4><p>'+l[2]+'</p>'
+   +'<div class="bar"><i style="width:'+(l[1]?Math.max(4,Math.round(l[1]/max*100)):4)+'%"></i></div></article>';
+}).join('');
+</script>
+</body>
+</html>
